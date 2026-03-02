@@ -1,0 +1,11 @@
+[Unit]
+Description=AI Employee CEO Briefing Generator
+PartOf=ai-employee-orchestrator.service
+
+[Service]
+Type=oneshot
+User=%u
+WorkingDirectory=%h/ai-employee
+ExecStart=/usr/bin/python3 -c "from ai_employee.reasoning.briefing import CEOBriefingGenerator; CEOBriefingGenerator().generate()"
+Environment="VAULT_PATH=%h/ai-employee/AI_Employee_Vault"
+Environment="PYTHONUNBUFFERED=1"

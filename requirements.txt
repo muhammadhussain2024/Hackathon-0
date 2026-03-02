@@ -1,0 +1,11 @@
+python-dotenv
+watchdog
+playwright
+pyyaml
+anthropic
+google-auth-oauthlib
+google-auth-httplib2
+google-api-python-client
+selenium
+pytest
+schedule

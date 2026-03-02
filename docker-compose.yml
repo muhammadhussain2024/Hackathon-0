@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  ai-employee-orchestrator:
+    build: .
+    container_name: ai-employee-orchestrator
+    environment:
+      - VAULT_PATH=/app/AI_Employee_Vault
+      - CLAUDE_API_KEY=${CLAUDE_API_KEY}
+      - GMAIL_CREDENTIALS=${GMAIL_CREDENTIALS:-/app/credentials.json}
+      - DRY_RUN=${DRY_RUN:-false}
+      - RATE_LIMIT_PER_MIN=60
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./AI_Employee_Vault:/app/AI_Employee_Vault
+      - ./credentials.json:/app/credentials.json:ro
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "test", "-d", "/app/AI_Employee_Vault/Done"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  ai-employee-watchdog:
+    build: .
+    container_name: ai-employee-watchdog
+    environment:
+      - VAULT_PATH=/app/AI_Employee_Vault
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./AI_Employee_Vault:/app/AI_Employee_Vault
+    command: python -m ai_employee.watchdog
+    restart: unless-stopped
+    depends_on:
+      - ai-employee-orchestrator

@@ -1,0 +1,19 @@
+[Unit]
+Description=AI Employee Orchestrator
+After=network.target
+Wants=ai-employee-watchdog.service
+
+[Service]
+Type=simple
+User=%u
+WorkingDirectory=%h/ai-employee
+ExecStart=/usr/bin/python3 -m ai_employee.orchestrator
+Restart=always
+RestartSec=10
+Environment="VAULT_PATH=%h/ai-employee/AI_Employee_Vault"
+Environment="PYTHONUNBUFFERED=1"
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

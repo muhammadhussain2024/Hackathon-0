@@ -1,0 +1,10 @@
+[Unit]
+Description=AI Employee Weekly CEO Briefing Generator
+Requires=ai-employee-orchestrator.service
+
+[Timer]
+OnCalendar=Sun *-*-* 09:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
